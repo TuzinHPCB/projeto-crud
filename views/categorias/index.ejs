@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciamento de Estoque</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+
+    <% if (sucesso.length > 0) { %>
+        <div class="alert alert-success"><%= sucesso %></div>
+    <% } %>
+    <% if (erro.length > 0) { %>
+        <div class="alert alert-danger"><%= erro %></div>
+    <% } %>
+
+    <div class="jumbotron p-4 bg-light rounded shadow-sm mb-4">
+        <h1 class="display-5">Sistema de Estoque</h1>
+        <p class="lead">Gerencie suas Categorias e Produtos de forma integrada.</p>
+        <hr class="my-4">
+        <div class="d-flex gap-2">
+            <a href="/novo" class="btn btn-success">Nova Categoria</a>
+            <a href="/produtos" class="btn btn-outline-primary">Gerenciar Produtos</a>
+        </div>
+    </div>
+
+    <h3>Categorias Cadastradas</h3>
+    <table class="table table-hover mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if(categorias.length > 0) { %>
+                <% categorias.forEach(cat => { %>
+                    <tr>
+                        <td><%= cat.id %></td>
+                        <td><strong><%= cat.nome %></strong></td>
+                        <td><%= cat.descricao %></td>
+                        <td>
+                            <a href="/deletar/<%= cat.id %>" class="btn btn-sm btn-danger" onclick="return confirm('Ao deletar esta categoria, todos os produtos dela também serão apagados. Confirma?')">Excluir</a>
+                        </td>
+                    </tr>
+                <% }) %>
+            <% } else { %>
+                <tr>
+                    <td colspan="4" class="text-center text-muted">Nenhuma categoria cadastrada.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+
+</body>
+</html>
